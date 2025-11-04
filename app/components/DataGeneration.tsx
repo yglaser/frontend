@@ -40,14 +40,15 @@ export default function DataGeneration() {
 	};
 
 	const handleGenerate = async () => {
-		const res = await fetch('http://localhost:8000/api/llm/generate', {
+		console.log(maxTokens);
+		const res = await fetch('http://localhost:8000/api/llm/text-to-sql', {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({
-				schema_text: executedSnippet,
+				schema_info: executedSnippet,
 				temperature,
-				max_tokens: maxTokens,
-				additional_text: prompt,
+				tokens: maxTokens,
+				text: prompt,
 			}),
 		});
 

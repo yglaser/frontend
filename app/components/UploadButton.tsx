@@ -1,8 +1,15 @@
 import { Upload } from 'lucide-react';
+import React, { ChangeEvent } from 'react';
 
-export default function UploadButton({ onFileUpload }) {
-	const handleChange = async (e) => {
-		const file = e.target.files[0];
+interface UploadButtonProps {
+	onFileUpload: (file: File) => Promise<void> | void;
+	disabled?: boolean;
+}
+
+export default function UploadButton({ onFileUpload }: UploadButtonProps) {
+	const handleChange = async (e: ChangeEvent<HTMLInputElement>) => {
+		const file = e.target.files?.[0];
+
 		if (file && onFileUpload) {
 			await onFileUpload(file);
 		}

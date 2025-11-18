@@ -19,8 +19,300 @@
   }
 }
 
+
+/* src/index.css or src/App.css */
+
+/* Global Resets and Font */
 body {
-  background: var(--background);
+  margin: 0;
+  font-family: 'Inter', sans-serif; /* Using Inter as it's common for modern UIs */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+    background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Base styles for tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9em;
+  min-width: 400px; /* Ensure tables don't get too squished */
+}
+
+table th,
+table td {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+table th {
+  background-color: #f8f8f8;
+  font-weight: 600;
+  color: #555;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: #fbfbfb;
+}
+
+table tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Scrollbar for data overflow */
+.table-container {
+  overflow-x: auto;
+  border: 1px solid #ddd; /* Match table border */
+  border-radius: 4px;
+}
+
+.table-container table {
+  border: none; /* Remove outer border from the table itself */
+  margin: 0;
+}
+
+.table-container table th,
+.table-container table td {
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+.table-container table th:last-child,
+.table-container table td:last-child {
+  border-right: none;
+}
+
+/* Specific styling for the app layout */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: #ffffff; /* White sidebar background */
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  margin-bottom: 5px;
+  text-decoration: none;
+  color: #555;
+  border-radius: 8px; /* Slightly rounded corners */
+  transition: background-color 0.2s ease, color 0.2s ease;
+  font-weight: 500;
+}
+
+.sidebar-nav a:hover {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.sidebar-nav a.active {
+  background-color: #1a73e8; /* Google Blue */
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.sidebar-nav a svg {
+  margin-right: 10px;
+}
+
+.main-content {
+  flex-grow: 1;
+  padding: 20px 40px;
+  background-color: #f0f2f5; /* Match body background */
+}
+
+.main-header {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* Chat bubble styling */
+.chat-container {
+  max-width: 800px; /* Limit chat width */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Space between messages */
+}
+
+.message-bubble {
+  display: flex;
+  align-items: flex-start; /* Align icon and text at the top */
+  gap: 15px;
+}
+
+.message-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+  flex-shrink: 0; /* Prevent icon from shrinking */
+}
+
+.user-icon {
+  background-color: #e8f0fe; /* Light blue for user */
+  color: #1a73e8; /* Google blue for user */
+  border: 1px solid #c2e0ff;
+}
+
+.ai-icon {
+  background-color: #f0f2f5; /* Light grey for AI */
+  color: #555;
+  border: 1px solid #ddd;
+}
+
+.message-content {
+  background-color: #ffffff;
+  padding: 15px 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  flex-grow: 1;
+}
+
+/* Specific content within bubbles */
+.message-content p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+.message-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* SQL Code Block Styling */
+.sql-code-block {
+  background-color: #282c34; /* Dark background like the image */
+  color: #abb2bf; /* Light text color */
+  padding: 15px;
+  border-radius: 8px;
+  font-family: 'Fira Code', 'Cascadia Code', monospace; /* Monospace font for code */
+  font-size: 0.85em;
+  white-space: pre-wrap; /* Wrap long lines */
+  word-break: break-all; /* Break words for very long lines */
+  margin-top: 10px;
+  overflow-x: auto; /* Enable horizontal scrolling for long SQL */
+}
+
+/* Table styling within content */
+.message-content table {
+  margin-top: 10px;
+  border: 1px solid #e0e0e0; /* Lighter border for tables inside bubbles */
+  border-radius: 8px;
+  overflow: hidden; /* Ensures rounded corners apply */
+  background-color: #ffffff;
+}
+
+.message-content table th,
+.message-content table td {
+  border: 1px solid #e0e0e0;
+  padding: 8px 12px;
+}
+
+.message-content table th {
+  background-color: #f5f5f5;
+  font-weight: 500;
+  color: #444;
+}
+
+/* Chart Placeholder */
+.chart-placeholder {
+  background-color: #f8f8f8;
+  border: 1px dashed #cccccc;
+  border-radius: 8px;
+  padding: 40px 20px;
+  text-align: center;
+  color: #888;
+  font-style: italic;
+  margin-top: 15px;
+  height: 300px; /* Give it some height */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Input / Send button area */
+.input-area {
+  position: sticky;
+  bottom: 0;
+  background-color: #f0f2f5; /* Match main content background */
+  padding: 20px 0;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: auto; /* Push to bottom if content is short */
+}
+
+.input-group {
+  display: flex;
+  width: 100%;
+  max-width: 800px; /* Match chat width */
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 25px; /* Pill shape */
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.input-group input {
+  flex: 1;
+  border: none;
+  padding: 12px 20px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.input-group button {
+  background-color: #1a73e8; /* Google Blue */
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.input-group button:hover:not(:disabled) {
+  background-color: #1558b0;
+}
+
+.input-group button:disabled {
+  background-color: #a7d3ff; /* Lighter blue for disabled state */
+  cursor: not-allowed;
 }
